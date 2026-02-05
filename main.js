@@ -1,3 +1,37 @@
+// Theme toggle logic
+const themeToggle = document.getElementById('theme-toggle');
+const body = document.body;
+
+function setTheme(theme) {
+    if (theme === 'dark') {
+        body.classList.add('dark-mode');
+        themeToggle.textContent = '☀️'; // Sun emoji for dark mode
+    } else {
+        body.classList.remove('dark-mode');
+        themeToggle.textContent = '🌙'; // Moon emoji for light mode
+    }
+    localStorage.setItem('theme', theme);
+}
+
+// Load theme on page load
+const savedTheme = localStorage.getItem('theme');
+if (savedTheme) {
+    setTheme(savedTheme);
+} else if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+    // If no saved theme, check system preference
+    setTheme('dark');
+} else {
+    setTheme('light');
+}
+
+themeToggle.addEventListener('click', () => {
+    if (body.classList.contains('dark-mode')) {
+        setTheme('light');
+    } else {
+        setTheme('dark');
+    }
+});
+
 class LottoBall extends HTMLElement {
     constructor() {
         super();

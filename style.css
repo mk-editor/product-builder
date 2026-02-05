@@ -1,3 +1,23 @@
+:root {
+    --bg-color: #f0f2f5;
+    --text-color: #333;
+    --container-bg: #fff;
+    --history-item-bg: #f9f9f9;
+    --header-h2-color: #555;
+    --btn-bg: #4a90e2;
+    --btn-hover-bg: #357abd;
+}
+
+body.dark-mode {
+    --bg-color: #1a1a2e;
+    --text-color: #e0e0e0;
+    --container-bg: #2e2e4f;
+    --history-item-bg: #3a3a60;
+    --header-h2-color: #bbbbbb;
+    --btn-bg: #6c5ce7;
+    --btn-hover-bg: #4b42b5;
+}
+
 * {
     box-sizing: border-box;
     margin: 0;
@@ -6,24 +26,30 @@
 
 body {
     font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-    background-color: #f0f2f5;
-    color: #333;
+    background-color: var(--bg-color);
+    color: var(--text-color);
     display: flex;
     justify-content: center;
     align-items: center;
     min-height: 100vh;
-    background-image: radial-gradient(circle, #d7d7d7 1px, transparent 1px);
+    background-image: radial-gradient(circle, var(--text-color) 1px, transparent 1px);
     background-size: 20px 20px;
+    transition: background-color 0.3s ease, color 0.3s ease;
 }
 
 .container {
-    background-color: #fff;
+    background-color: var(--container-bg);
     padding: 2rem;
     border-radius: 1rem;
     box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1), 0 6px 6px rgba(0, 0, 0, 0.1);
     text-align: center;
     width: 90%;
     max-width: 500px;
+    transition: background-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+header {
+    position: relative;
 }
 
 header h1 {
@@ -35,6 +61,26 @@ header h1 {
     -webkit-text-fill-color: transparent;
 }
 
+.theme-toggle {
+    position: absolute;
+    top: 0;
+    right: 0;
+    background: none;
+    border: none;
+    font-size: 1.5rem;
+    cursor: pointer;
+    padding: 0.5rem;
+    transition: transform 0.2s ease;
+}
+
+.theme-toggle:hover {
+    transform: scale(1.1);
+}
+
+.theme-toggle:active {
+    transform: scale(0.9);
+}
+
 .number-display {
     display: flex;
     justify-content: center;
@@ -43,7 +89,7 @@ header h1 {
 }
 
 .generate-btn {
-    background-color: #4a90e2;
+    background-color: var(--btn-bg);
     color: #fff;
     border: none;
     padding: 1rem 2rem;
@@ -56,7 +102,7 @@ header h1 {
 }
 
 .generate-btn:hover {
-    background-color: #357abd;
+    background-color: var(--btn-hover-bg);
     transform: translateY(-2px);
 }
 
@@ -71,7 +117,8 @@ header h1 {
 .history h2 {
     font-size: 1.5rem;
     margin-bottom: 1rem;
-    color: #555;
+    color: var(--header-h2-color);
+    transition: color 0.3s ease;
 }
 
 .history-list {
@@ -80,7 +127,7 @@ header h1 {
 }
 
 .history-list li {
-    background-color: #f9f9f9;
+    background-color: var(--history-item-bg);
     padding: 0.75rem;
     border-radius: 0.5rem;
     margin-bottom: 0.5rem;
@@ -88,6 +135,7 @@ header h1 {
     display: flex;
     justify-content: space-between;
     align-items: center;
+    transition: background-color 0.3s ease, color 0.3s ease;
 }
 
 @media (max-width: 600px) {
